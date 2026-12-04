@@ -1,0 +1,9 @@
+name = "etf-official-morning"
+main = "source/dist/server/index.js"
+compatibility_date = "2026-12-01"
+
+# 請先執行：npx wrangler r2 bucket create etf-official-morning-bucket
+# 並設定密鑰：npx wrangler secret put ETF_REFRESH_PROOF
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "etf-official-morning-bucket"
