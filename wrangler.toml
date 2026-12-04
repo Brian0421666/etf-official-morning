@@ -1,5 +1,5 @@
 name = "etf-official-morning"
-main = "source/dist/server/index.js"
+main = "index.js"
 compatibility_date = "2026-12-01"
 
 # 請先執行：npx wrangler r2 bucket create etf-official-morning-bucket
