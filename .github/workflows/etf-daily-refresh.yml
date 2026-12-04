@@ -1,0 +1,25 @@
+name: ETF 官方持股晨報每日更新
+
+on:
+  schedule:
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: etf-daily-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Run 6-batch refresh and finalize
+        env:
+          ETF_SITE_URL: ${{ secrets.ETF_SITE_URL }}
+          ETF_SITE_SERVICE_TOKEN: ${{ secrets.ETF_SITE_SERVICE_TOKEN }}
+        run: node refresh.mjs
